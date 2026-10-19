@@ -90,7 +90,7 @@ void main() {
   print('4. NULL COALESCING OPERATOR (??)');
   print('-' * 30);
 
-  String? username;
+  String? username = "Arigo";
   String? email = 'user@email.com';
 
   // ?? memberikan default value jika null

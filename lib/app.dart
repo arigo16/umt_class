@@ -14,6 +14,19 @@ import 'pertemuan_03/row_column_example.dart';
 import 'pertemuan_03/stack_widget_example.dart';
 import 'pertemuan_03/container_padding_example.dart';
 
+// Import contoh-contoh Pertemuan 04
+import 'pertemuan_04/listview_example.dart';
+import 'pertemuan_04/gridview_example.dart';
+import 'pertemuan_04/custom_card_example.dart';
+import 'pertemuan_04/responsive_layout_example.dart';
+
+// Import contoh-contoh Pertemuan 05
+import 'pertemuan_05/navigator_basics_example.dart';
+import 'pertemuan_05/named_routes_example.dart';
+import 'pertemuan_05/bottom_nav_example.dart';
+import 'pertemuan_05/drawer_nav_example.dart';
+import 'pertemuan_05/tabbar_example.dart';
+
 /// Main App untuk navigasi contoh-contoh materi
 class UMTClassApp extends StatelessWidget {
   const UMTClassApp({super.key});
@@ -249,6 +262,148 @@ class HomePage extends StatelessWidget {
                     onTap: () => _navigateTo(
                       context,
                       const ContainerPaddingExample(),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            // Pertemuan 04 - Complex Layouts
+            _buildSectionHeader(
+              context,
+              'Pertemuan 04',
+              'Complex Layouts Flutter',
+              Colors.orange,
+              Icons.dashboard,
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  _buildExampleCard(
+                    context,
+                    title: 'ListView',
+                    subtitle: 'Scrollable list (basic, builder, separated)',
+                    icon: Icons.list,
+                    color: Colors.blue,
+                    onTap: () => _navigateTo(
+                      context,
+                      const ListViewExamplePage(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _buildExampleCard(
+                    context,
+                    title: 'GridView',
+                    subtitle: 'Grid layout 2D (count, extent, builder)',
+                    icon: Icons.grid_view,
+                    color: Colors.pink,
+                    onTap: () => _navigateTo(
+                      context,
+                      const GridViewExamplePage(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _buildExampleCard(
+                    context,
+                    title: 'Custom Card Design',
+                    subtitle: 'Card styling, InkWell, interactivity',
+                    icon: Icons.credit_card,
+                    color: Colors.amber,
+                    onTap: () => _navigateTo(
+                      context,
+                      const CustomCardExamplePage(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _buildExampleCard(
+                    context,
+                    title: 'Responsive Layout',
+                    subtitle: 'MediaQuery, LayoutBuilder, breakpoints',
+                    icon: Icons.devices,
+                    color: Colors.teal,
+                    onTap: () => _navigateTo(
+                      context,
+                      const ResponsiveLayoutExamplePage(),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            // Pertemuan 05 - Navigasi & Route
+            _buildSectionHeader(
+              context,
+              'Pertemuan 05',
+              'Navigasi & Route Flutter',
+              Colors.pink,
+              Icons.route,
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  _buildExampleCard(
+                    context,
+                    title: 'Navigator Basics',
+                    subtitle: 'push, pop, passing & returning data',
+                    icon: Icons.swap_horiz,
+                    color: Colors.blue,
+                    onTap: () => _navigateTo(
+                      context,
+                      const NavigatorBasicsPage(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _buildExampleCard(
+                    context,
+                    title: 'Named Routes',
+                    subtitle: 'Route dengan nama, arguments, onGenerateRoute',
+                    icon: Icons.route,
+                    color: Colors.pink,
+                    onTap: () => _navigateTo(
+                      context,
+                      const NamedRoutesExamplePage(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _buildExampleCard(
+                    context,
+                    title: 'Bottom Navigation',
+                    subtitle: 'BottomNavigationBar dengan multiple tabs',
+                    icon: Icons.view_compact,
+                    color: Colors.indigo,
+                    onTap: () => _navigateTo(
+                      context,
+                      const BottomNavExamplePage(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _buildExampleCard(
+                    context,
+                    title: 'Drawer Navigation',
+                    subtitle: 'Side menu dengan Drawer & endDrawer',
+                    icon: Icons.menu,
+                    color: Colors.teal,
+                    onTap: () => _navigateTo(
+                      context,
+                      const DrawerNavExamplePage(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _buildExampleCard(
+                    context,
+                    title: 'TabBar Navigation',
+                    subtitle: 'TabBar, TabBarView, DefaultTabController',
+                    icon: Icons.tab,
+                    color: Colors.deepPurple,
+                    onTap: () => _navigateTo(
+                      context,
+                      const TabBarExamplePage(),
                     ),
                   ),
                 ],

@@ -43,6 +43,7 @@ class _MyHomePageState extends State<MyHomePage> {
   int _counter = 0;
 
   void _incrementCounter() {
+    // _counter++;
     setState(() {
       _counter++;
     });
@@ -64,31 +65,31 @@ class _MyHomePageState extends State<MyHomePage> {
               '$_counter',
               style: Theme.of(context).textTheme.headlineMedium,
             ),
-            // const SizedBox(height: 32),
-            // // Tombol ke Menu Materi Pertemuan
-            // ElevatedButton.icon(
-            //   onPressed: () {
-            //     Navigator.push(
-            //       context,
-            //       MaterialPageRoute(builder: (context) => const HomePage()),
-            //     );
-            //   },
-            //   icon: const Icon(Icons.menu_book),
-            //   label: const Text('Lihat Materi Pertemuan'),
-            //   style: ElevatedButton.styleFrom(
-            //     padding: const EdgeInsets.symmetric(
-            //       horizontal: 24,
-            //       vertical: 12,
-            //     ),
-            //   ),
-            // ),
+            const SizedBox(height: 32),
+            // Tombol ke Menu Materi Pertemuan
+            ElevatedButton.icon(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const HomePage()),
+                );
+              },
+              icon: const Icon(Icons.menu_book),
+              label: const Text('Lihat Materi Pertemuan'),
+              style: ElevatedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 12,
+                ),
+              ),
+            ),
           ],
         ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _incrementCounter,
         tooltip: 'Increment',
-        child: const Icon(Icons.add),
+        child: const Icon(Icons.home),
       ),
     );
   }

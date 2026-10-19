@@ -16,7 +16,7 @@ void main() {
   print('-' * 30);
 
   // int - bilangan bulat
-  int umur = 21;
+  int umur = 22;
   int tahunLahir = 2005;
   print('Umur: $umur tahun');
   print('Tahun Lahir: $tahunLahir');
