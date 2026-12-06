@@ -61,7 +61,7 @@ class NavigatorBasicsPage extends StatelessWidget {
           _buildExampleCard(
             context,
             title: '1. Navigator.push()',
-            subtitle: 'Menambah screen baru ke atas stack',
+            subtitle: 'Menambah screen baru ke atas stacks',
             icon: Icons.add_circle,
             color: Colors.blue,
             onTap: () {
@@ -91,7 +91,7 @@ class NavigatorBasicsPage extends StatelessWidget {
                 context,
                 MaterialPageRoute(
                   builder: (context) => const ProductDetailScreen(
-                    productId: 'PRD-001',
+                    productId: 'PRD-002',
                     productName: 'iPhone 15 Pro',
                     price: 18999000,
                   ),
@@ -268,7 +268,7 @@ class SecondScreen extends StatelessWidget {
               const Icon(Icons.check_circle, size: 80, color: Colors.blue),
               const SizedBox(height: 24),
               Text(
-                message,
+                'Contoh $message',
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 18),
               ),
@@ -360,17 +360,11 @@ class ProductDetailScreen extends StatelessWidget {
             const SizedBox(height: 24),
 
             // Product info
-            Text(
-              'ID: $productId',
-              style: TextStyle(color: Colors.grey[600]),
-            ),
+            Text('ID: $productId', style: TextStyle(color: Colors.grey[600])),
             const SizedBox(height: 8),
             Text(
               productName,
-              style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             Text(
@@ -530,7 +524,11 @@ class ReplacementScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.swap_horizontal_circle, size: 80, color: Colors.purple),
+              const Icon(
+                Icons.swap_horizontal_circle,
+                size: 80,
+                color: Colors.purple,
+              ),
               const SizedBox(height: 24),
               const Text(
                 'Screen Ini Me-replace Screen Sebelumnya',
@@ -698,7 +696,10 @@ class StackDemoScreen extends StatelessWidget {
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
-                  _buildInfoRow('Navigator.canPop()', 'Cek bisa pop atau tidak'),
+                  _buildInfoRow(
+                    'Navigator.canPop()',
+                    'Cek bisa pop atau tidak',
+                  ),
                   _buildInfoRow('Navigator.pop()', 'Kembali 1 level'),
                   _buildInfoRow('Navigator.popUntil()', 'Pop sampai kondisi'),
                   _buildInfoRow('Navigator.maybePop()', 'Pop jika bisa'),

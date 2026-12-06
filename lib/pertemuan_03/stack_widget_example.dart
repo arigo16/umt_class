@@ -96,7 +96,7 @@ class StackWidgetExample extends StatelessWidget {
           Container(
             width: 200,
             height: 200,
-            color: Colors.red,
+            color: Colors.redAccent,
             child: const Center(
               child: Text('Layer 1', style: TextStyle(color: Colors.white)),
             ),
@@ -114,7 +114,10 @@ class StackWidgetExample extends StatelessWidget {
           Container(
             width: 100,
             height: 100,
-            color: Colors.blue,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              color: Colors.blue,
+            ),
             child: const Center(
               child: Text('Layer 3', style: TextStyle(color: Colors.white)),
             ),
@@ -417,10 +420,7 @@ class StackWidgetExample extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [
-                  Colors.transparent,
-                  Colors.black.withAlpha(179),
-                ],
+                colors: [Colors.transparent, Colors.black.withAlpha(179)],
               ),
             ),
           ),

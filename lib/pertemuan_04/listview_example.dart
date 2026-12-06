@@ -52,7 +52,9 @@ class ListViewExamplePage extends StatelessWidget {
             color: Colors.green,
             onTap: () => Navigator.push(
               context,
-              MaterialPageRoute(builder: (_) => const ListViewSeparatedExample()),
+              MaterialPageRoute(
+                builder: (_) => const ListViewSeparatedExample(),
+              ),
             ),
           ),
           const SizedBox(height: 12),
@@ -64,7 +66,9 @@ class ListViewExamplePage extends StatelessWidget {
             color: Colors.purple,
             onTap: () => Navigator.push(
               context,
-              MaterialPageRoute(builder: (_) => const ListViewHorizontalExample()),
+              MaterialPageRoute(
+                builder: (_) => const ListViewHorizontalExample(),
+              ),
             ),
           ),
         ],
@@ -112,11 +116,10 @@ class ListViewBasicExample extends StatelessWidget {
         children: [
           // ListView basic dengan children yang didefinisikan langsung
           // Cocok untuk list dengan jumlah item sedikit dan tetap
-
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.blue[50],
+              color: Colors.deepOrange[100],
               borderRadius: BorderRadius.circular(8),
             ),
             child: const Text(
@@ -147,7 +150,10 @@ class ListViewBasicExample extends StatelessWidget {
                   SizedBox(height: 8),
                   Text(
                     'ListView bisa berisi berbagai jenis widget',
-                    style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                 ],
@@ -238,7 +244,10 @@ class ListViewBuilderExample extends StatelessWidget {
               itemBuilder: (context, index) {
                 final item = items[index];
                 return Card(
-                  margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 4,
+                  ),
                   child: ListTile(
                     leading: CircleAvatar(
                       backgroundColor: _getColor(index),
@@ -351,7 +360,8 @@ class ListViewSeparatedExample extends StatelessWidget {
                 final contact = contacts[index];
                 return ListTile(
                   leading: CircleAvatar(
-                    backgroundColor: Colors.primaries[index % Colors.primaries.length],
+                    backgroundColor:
+                        Colors.primaries[index % Colors.primaries.length],
                     child: Text(
                       contact['initial']!,
                       style: const TextStyle(
@@ -387,6 +397,8 @@ class ListViewSeparatedExample extends StatelessWidget {
                   height: 1,
                   indent: 72, // Indent agar sejajar dengan text
                   endIndent: 16,
+                  color: Colors.grey,
+                  thickness: 1,
                 );
               },
             ),
@@ -482,7 +494,8 @@ class ListViewHorizontalExample extends StatelessWidget {
                     children: [
                       CircleAvatar(
                         radius: 30,
-                        backgroundColor: (category['color'] as Color).withOpacity(0.2),
+                        backgroundColor: (category['color'] as Color)
+                            .withOpacity(0.2),
                         child: Icon(
                           category['icon'] as IconData,
                           color: category['color'] as Color,
@@ -626,7 +639,9 @@ class ListViewHorizontalExample extends StatelessWidget {
                             children: [
                               Text(
                                 'Product ${index + 1}',
-                                style: const TextStyle(fontWeight: FontWeight.bold),
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
                                 overflow: TextOverflow.ellipsis,
                               ),
                               Text(

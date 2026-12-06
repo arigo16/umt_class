@@ -44,7 +44,7 @@ class CustomCardExamplePage extends StatelessWidget {
           // Section 4: Profile Card
           _buildSectionTitle('4. Profile Card'),
           const SizedBox(height: 8),
-          _buildProfileCard(),
+          _buildProfileCard(context),
 
           const SizedBox(height: 24),
 
@@ -90,13 +90,13 @@ class CustomCardExamplePage extends StatelessWidget {
   Widget _buildBasicCard() {
     return Card(
       // Tinggi shadow
-      elevation: 4,
+      elevation: 10,
 
       // Warna background card
       color: Colors.white,
 
       // Warna shadow
-      shadowColor: Colors.black26,
+      shadowColor: Colors.red,
 
       // Margin di luar card
       margin: EdgeInsets.zero,
@@ -110,7 +110,7 @@ class CustomCardExamplePage extends StatelessWidget {
               'Basic Card',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
-            SizedBox(height: 8),
+            SizedBox(height: 16),
             Text(
               'Card adalah widget Material Design yang digunakan untuk '
               'menampilkan informasi dalam kotak dengan elevation (shadow).',
@@ -256,10 +256,7 @@ class CustomCardExamplePage extends StatelessWidget {
                 // Product name
                 const Text(
                   'Wireless Earbuds Pro Max',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 4),
 
@@ -331,7 +328,7 @@ class CustomCardExamplePage extends StatelessWidget {
   // ============================================
   // 4. PROFILE CARD
   // ============================================
-  Widget _buildProfileCard() {
+  Widget _buildProfileCard(BuildContext context) {
     return Card(
       elevation: 4,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -359,11 +356,21 @@ class CustomCardExamplePage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'John Doe',
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
+                  GestureDetector(
+                    onTap: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Diklik'),
+                          duration: Duration(seconds: 1),
+                        ),
+                      );
+                    },
+                    child: Text(
+                      'John Doe',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -397,10 +404,7 @@ class CustomCardExamplePage extends StatelessWidget {
           value,
           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
         ),
-        Text(
-          label,
-          style: TextStyle(color: Colors.grey[500], fontSize: 12),
-        ),
+        Text(label, style: TextStyle(color: Colors.grey[500], fontSize: 12)),
       ],
     );
   }
@@ -435,10 +439,7 @@ class CustomCardExamplePage extends StatelessWidget {
                 children: [
                   const Text(
                     'Premium Member',
-                    style: TextStyle(
-                      color: Colors.white70,
-                      fontSize: 14,
-                    ),
+                    style: TextStyle(color: Colors.white70, fontSize: 14),
                   ),
                   const SizedBox(height: 4),
                   const Text(

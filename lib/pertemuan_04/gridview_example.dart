@@ -160,10 +160,7 @@ class _GridViewCountExampleState extends State<GridViewCountExample> {
               padding: const EdgeInsets.all(16),
 
               // Children (semua item didefinisikan langsung)
-              children: List.generate(
-                12,
-                (index) => _buildGridItem(index),
-              ),
+              children: List.generate(12, (index) => _buildGridItem(index)),
             ),
           ),
         ],
@@ -267,10 +264,7 @@ class _GridViewExtentExampleState extends State<GridViewExtentExample> {
               padding: const EdgeInsets.all(16),
 
               // Children
-              children: List.generate(
-                20,
-                (index) => _buildExtentItem(index),
-              ),
+              children: List.generate(20, (index) => _buildExtentItem(index)),
             ),
           ),
         ],
@@ -295,11 +289,7 @@ class _GridViewExtentExampleState extends State<GridViewExtentExample> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            icons[index % icons.length],
-            size: 32,
-            color: Colors.amber[700],
-          ),
+          Icon(icons[index % icons.length], size: 32, color: Colors.blue[700]),
           const SizedBox(height: 8),
           Text(
             'Item ${index + 1}',
@@ -429,11 +419,7 @@ class GridViewBuilderExample extends StatelessWidget {
                 end: Alignment.bottomRight,
               ),
             ),
-            child: const Icon(
-              Icons.image,
-              color: Colors.white38,
-              size: 48,
-            ),
+            child: const Icon(Icons.image, color: Colors.white38, size: 48),
           ),
 
           // Overlay gradient
@@ -471,7 +457,10 @@ class GridViewBuilderExample extends StatelessWidget {
                     const SizedBox(width: 4),
                     Text(
                       '${photo['likes']}',
-                      style: const TextStyle(color: Colors.white70, fontSize: 12),
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 12,
+                      ),
                     ),
                   ],
                 ),
@@ -495,14 +484,39 @@ class ProductGridExample extends StatelessWidget {
   Widget build(BuildContext context) {
     // Data produk
     final products = [
-      {'name': 'Wireless Earbuds', 'price': 299000, 'rating': 4.8, 'sold': 2400},
-      {'name': 'Smart Watch Pro', 'price': 1599000, 'rating': 4.9, 'sold': 1800},
-      {'name': 'Bluetooth Speaker', 'price': 450000, 'rating': 4.5, 'sold': 3200},
+      {
+        'name': 'Wireless Earbuds',
+        'price': 299000,
+        'rating': 4.8,
+        'sold': 2400,
+      },
+      {
+        'name': 'Smart Watch Pro',
+        'price': 1599000,
+        'rating': 4.9,
+        'sold': 1800,
+      },
+      {
+        'name': 'Bluetooth Speaker',
+        'price': 450000,
+        'rating': 4.5,
+        'sold': 3200,
+      },
       {'name': 'USB-C Hub', 'price': 350000, 'rating': 4.7, 'sold': 950},
-      {'name': 'Mechanical Keyboard', 'price': 899000, 'rating': 4.6, 'sold': 1100},
+      {
+        'name': 'Mechanical Keyboard',
+        'price': 899000,
+        'rating': 4.6,
+        'sold': 1100,
+      },
       {'name': 'Gaming Mouse', 'price': 550000, 'rating': 4.8, 'sold': 2100},
       {'name': 'Webcam HD', 'price': 650000, 'rating': 4.4, 'sold': 780},
-      {'name': 'Power Bank 20000mAh', 'price': 280000, 'rating': 4.7, 'sold': 4500},
+      {
+        'name': 'Power Bank 20000mAh',
+        'price': 280000,
+        'rating': 4.7,
+        'sold': 4500,
+      },
     ];
 
     return Scaffold(

@@ -142,7 +142,7 @@ class NamedRoutesHome extends StatelessWidget {
             icon: Icons.arrow_forward,
             color: Colors.blue,
             onTap: () {
-              Navigator.pushNamed(context, AppRoutes.settings);
+              Navigator.pushNamed(context, '/settings');
             },
           ),
 
@@ -158,10 +158,11 @@ class NamedRoutesHome extends StatelessWidget {
             onTap: () {
               Navigator.pushNamed(
                 context,
-                AppRoutes.detail,
+                '/detail',
                 arguments: {
                   'title': 'Product Info',
-                  'description': 'Ini adalah deskripsi yang dikirim via arguments',
+                  'description':
+                      'Ini adalah deskripsi yang dikirim via arguments',
                 },
               );
             },
@@ -330,10 +331,11 @@ class SettingsScreen extends StatelessWidget {
               // Navigasi ke detail dengan arguments
               Navigator.pushNamed(
                 context,
-                AppRoutes.detail,
+                '/detail',
                 arguments: {
                   'title': 'About App',
-                  'description': 'Named Routes Demo v1.0.0\n\n'
+                  'description':
+                      'Named Routes Demo v1.0.0\n\n'
                       'Aplikasi contoh untuk pembelajaran '
                       'navigasi dan routing di Flutter.',
                 },
@@ -453,16 +455,10 @@ class DetailScreen extends StatelessWidget {
             const SizedBox(height: 24),
             Text(
               title,
-              style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
-            Text(
-              description,
-              style: const TextStyle(fontSize: 16),
-            ),
+            Text(description, style: const TextStyle(fontSize: 16)),
           ],
         ),
       ),
@@ -502,10 +498,7 @@ class ProductScreen extends StatelessWidget {
                 children: [
                   Icon(Icons.link, color: Colors.orange),
                   SizedBox(width: 8),
-                  Text(
-                    'Route: /product/{id}',
-                    style: TextStyle(fontSize: 12),
-                  ),
+                  Text('Route: /product/{id}', style: TextStyle(fontSize: 12)),
                 ],
               ),
             ),
@@ -514,10 +507,7 @@ class ProductScreen extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               'Product ID: $productId',
-              style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             Text(
@@ -577,10 +567,7 @@ class NotFoundScreen extends StatelessWidget {
                 color: Colors.red,
               ),
             ),
-            const Text(
-              'Page Not Found',
-              style: TextStyle(fontSize: 24),
-            ),
+            const Text('Page Not Found', style: TextStyle(fontSize: 24)),
             const SizedBox(height: 16),
             Text(
               'Route "$routeName" tidak ditemukan',

@@ -27,6 +27,38 @@ import 'pertemuan_05/bottom_nav_example.dart';
 import 'pertemuan_05/drawer_nav_example.dart';
 import 'pertemuan_05/tabbar_example.dart';
 
+// Import contoh-contoh Pertemuan 06
+import 'pertemuan_06/setstate_example.dart';
+import 'pertemuan_06/provider_counter_example.dart';
+import 'pertemuan_06/provider_shopping_cart_example.dart';
+import 'pertemuan_06/cubit_counter_example.dart';
+
+// Import contoh-contoh Pertemuan 07
+import 'pertemuan_07/http_basics_example.dart';
+import 'pertemuan_07/json_parsing_example.dart';
+import 'pertemuan_07/futurebuilder_example.dart';
+import 'pertemuan_07/crud_api_example.dart';
+
+// Import contoh-contoh Pertemuan 09 - Local Persistence
+import 'pertemuan_09/shared_preferences_example.dart';
+import 'pertemuan_09/sqflite_example.dart';
+import 'pertemuan_09/hive_example.dart';
+import 'pertemuan_09/secure_storage_example.dart';
+
+// Import contoh-contoh Pertemuan 10 - Firebase Auth
+import 'pertemuan_10/firebase_auth_example.dart';
+
+// Import contoh-contoh Pertemuan 11 - Cloud Firestore
+import 'pertemuan_11/firestore_example.dart';
+
+// Import contoh-contoh Pertemuan 12 - Hardware Access
+import 'pertemuan_12/camera_example.dart';
+import 'pertemuan_12/location_example.dart';
+import 'pertemuan_12/share_example.dart';
+
+// Import contoh-contoh Pertemuan 13 - Testing
+import 'pertemuan_13/testing_example.dart';
+
 /// Main App untuk navigasi contoh-contoh materi
 class UMTClassApp extends StatelessWidget {
   const UMTClassApp({super.key});
@@ -404,6 +436,341 @@ class HomePage extends StatelessWidget {
                     onTap: () => _navigateTo(
                       context,
                       const TabBarExamplePage(),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            // Pertemuan 06 - State Management
+            _buildSectionHeader(
+              context,
+              'Pertemuan 06',
+              'State Management Flutter',
+              Colors.cyan,
+              Icons.layers,
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  _buildExampleCard(
+                    context,
+                    title: 'setState Example',
+                    subtitle: 'Ephemeral state untuk satu widget',
+                    icon: Icons.refresh,
+                    color: Colors.blue,
+                    onTap: () => _navigateTo(
+                      context,
+                      const SetStateExamplePage(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _buildExampleCard(
+                    context,
+                    title: 'Provider Counter',
+                    subtitle: 'ChangeNotifier, Consumer, watch vs read',
+                    icon: Icons.add_circle_outline,
+                    color: Colors.purple,
+                    onTap: () => _navigateTo(
+                      context,
+                      const ProviderCounterExamplePage(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _buildExampleCard(
+                    context,
+                    title: 'Provider Shopping Cart',
+                    subtitle: 'MultiProvider, real-world example',
+                    icon: Icons.shopping_cart,
+                    color: Colors.indigo,
+                    onTap: () => _navigateTo(
+                      context,
+                      const ProviderShoppingCartExamplePage(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _buildExampleCard(
+                    context,
+                    title: 'Cubit Counter',
+                    subtitle: 'Bloc pattern simplified, BlocBuilder',
+                    icon: Icons.code,
+                    color: Colors.teal,
+                    onTap: () => _navigateTo(
+                      context,
+                      const CubitCounterExamplePage(),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            // Pertemuan 07 - REST API & JSON
+            _buildSectionHeader(
+              context,
+              'Pertemuan 07',
+              'REST API & JSON Parsing',
+              Colors.orange,
+              Icons.cloud_download,
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  _buildExampleCard(
+                    context,
+                    title: 'HTTP Basics',
+                    subtitle: 'GET, POST, PUT, DELETE methods & status codes',
+                    icon: Icons.http,
+                    color: Colors.blue,
+                    onTap: () => _navigateTo(
+                      context,
+                      const HttpBasicsExamplePage(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _buildExampleCard(
+                    context,
+                    title: 'JSON Parsing',
+                    subtitle: 'fromJson, toJson, nested JSON, collections',
+                    icon: Icons.data_object,
+                    color: Colors.green,
+                    onTap: () => _navigateTo(
+                      context,
+                      const JsonParsingExamplePage(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _buildExampleCard(
+                    context,
+                    title: 'FutureBuilder',
+                    subtitle: 'Loading states, error handling, RefreshIndicator',
+                    icon: Icons.hourglass_empty,
+                    color: Colors.purple,
+                    onTap: () => _navigateTo(
+                      context,
+                      const FutureBuilderExamplePage(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _buildExampleCard(
+                    context,
+                    title: 'CRUD API',
+                    subtitle: 'Full CRUD dengan API lokal (localhost:8000)',
+                    icon: Icons.storage,
+                    color: Colors.deepOrange,
+                    onTap: () => _navigateTo(
+                      context,
+                      const CrudApiExamplePage(),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            // Pertemuan 09 - Local Persistence
+            _buildSectionHeader(
+              context,
+              'Pertemuan 09',
+              'Local Persistence Flutter',
+              Colors.green,
+              Icons.storage,
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  _buildExampleCard(
+                    context,
+                    title: 'SharedPreferences',
+                    subtitle: 'Key-value storage untuk settings sederhana',
+                    icon: Icons.settings,
+                    color: Colors.blue,
+                    onTap: () => _navigateTo(
+                      context,
+                      const SharedPreferencesExamplePage(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _buildExampleCard(
+                    context,
+                    title: 'SQLite (sqflite)',
+                    subtitle: 'Database relasional lokal dengan CRUD',
+                    icon: Icons.table_chart,
+                    color: Colors.orange,
+                    onTap: () => _navigateTo(
+                      context,
+                      const SqfliteExamplePage(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _buildExampleCard(
+                    context,
+                    title: 'Hive NoSQL',
+                    subtitle: 'Fast key-value database, type adapters',
+                    icon: Icons.hive,
+                    color: Colors.amber,
+                    onTap: () => _navigateTo(
+                      context,
+                      const HiveExamplePage(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _buildExampleCard(
+                    context,
+                    title: 'Secure Storage',
+                    subtitle: 'Encrypted storage untuk token & password',
+                    icon: Icons.shield,
+                    color: Colors.indigo,
+                    onTap: () => _navigateTo(
+                      context,
+                      const SecureStorageExamplePage(),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            // Pertemuan 10 - Firebase Authentication
+            _buildSectionHeader(
+              context,
+              'Pertemuan 10',
+              'Firebase Authentication',
+              Colors.deepOrange,
+              Icons.lock,
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  _buildExampleCard(
+                    context,
+                    title: 'Firebase Auth',
+                    subtitle: 'Email/Password & Google Sign-In',
+                    icon: Icons.person,
+                    color: Colors.deepOrange,
+                    onTap: () => _navigateTo(
+                      context,
+                      const FirebaseAuthExamplePage(),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            // Pertemuan 11 - Cloud Firestore
+            _buildSectionHeader(
+              context,
+              'Pertemuan 11',
+              'Cloud Database Firestore',
+              Colors.blue,
+              Icons.cloud,
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  _buildExampleCard(
+                    context,
+                    title: 'Cloud Firestore',
+                    subtitle: 'CRUD, Realtime Listener, Security Rules',
+                    icon: Icons.cloud_sync,
+                    color: Colors.blue,
+                    onTap: () => _navigateTo(
+                      context,
+                      const FirestoreExamplePage(),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            // Pertemuan 12 - Hardware Access
+            _buildSectionHeader(
+              context,
+              'Pertemuan 12',
+              'Akses Hardware Device',
+              Colors.purple,
+              Icons.camera,
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  _buildExampleCard(
+                    context,
+                    title: 'Camera & Image Picker',
+                    subtitle: 'Ambil foto dari gallery atau kamera',
+                    icon: Icons.camera_alt,
+                    color: Colors.purple,
+                    onTap: () => _navigateTo(
+                      context,
+                      const CameraExamplePage(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _buildExampleCard(
+                    context,
+                    title: 'GPS & Location',
+                    subtitle: 'Geolocation, reverse geocoding, distance',
+                    icon: Icons.location_on,
+                    color: Colors.teal,
+                    onTap: () => _navigateTo(
+                      context,
+                      const LocationExamplePage(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _buildExampleCard(
+                    context,
+                    title: 'Share & URL Launcher',
+                    subtitle: 'Share content, buka URL/apps external',
+                    icon: Icons.share,
+                    color: Colors.deepOrange,
+                    onTap: () => _navigateTo(
+                      context,
+                      const ShareExamplePage(),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            // Pertemuan 13 - Testing & Debugging
+            _buildSectionHeader(
+              context,
+              'Pertemuan 13',
+              'Testing & Debugging Flutter',
+              Colors.blueGrey,
+              Icons.bug_report,
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  _buildExampleCard(
+                    context,
+                    title: 'Testing & Debugging',
+                    subtitle: 'Unit Test, Widget Test, Mocking, Debug Tips',
+                    icon: Icons.science,
+                    color: Colors.blueGrey,
+                    onTap: () => _navigateTo(
+                      context,
+                      const TestingExamplePage(),
                     ),
                   ),
                 ],

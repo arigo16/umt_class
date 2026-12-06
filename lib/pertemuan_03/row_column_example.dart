@@ -40,9 +40,11 @@ class RowColumnExample extends StatelessWidget {
             // Contoh 1: Basic Row
             _buildSectionTitle('1. Basic Row'),
             Container(
+              height: 200,
               color: Colors.grey[200],
               padding: const EdgeInsets.all(8),
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _buildBox(Colors.red, 'A'),
                   _buildBox(Colors.green, 'B'),
@@ -68,10 +70,11 @@ class RowColumnExample extends StatelessWidget {
               children: [
                 Expanded(
                   child: Container(
-                    height: 150,
+                    height: 400,
                     color: Colors.grey[200],
                     padding: const EdgeInsets.all(8),
                     child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         _buildBox(Colors.red, '1'),
                         _buildBox(Colors.green, '2'),
@@ -133,7 +136,7 @@ class RowColumnExample extends StatelessWidget {
     return Container(
       width: 50,
       height: 50,
-      margin: const EdgeInsets.all(4),
+      // margin: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(8),
@@ -211,9 +214,7 @@ class RowColumnExample extends StatelessWidget {
           child: _buildCrossAxisColumn('center', CrossAxisAlignment.center),
         ),
         const SizedBox(width: 8),
-        Expanded(
-          child: _buildCrossAxisColumn('end', CrossAxisAlignment.end),
-        ),
+        Expanded(child: _buildCrossAxisColumn('end', CrossAxisAlignment.end)),
         const SizedBox(width: 8),
         Expanded(
           child: _buildCrossAxisColumn('stretch', CrossAxisAlignment.stretch),
@@ -284,17 +285,27 @@ class RowColumnExample extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 8),
-        const Text('Dengan Flex ratio (1:2:1):', style: TextStyle(fontSize: 12)),
+        const Text(
+          'Dengan Flex ratio (1:2:1):',
+          style: TextStyle(fontSize: 12),
+        ),
         Container(
           color: Colors.grey[200],
           padding: const EdgeInsets.all(4),
           child: Row(
             children: [
-              Expanded(flex: 1, child: Container(height: 40, color: Colors.red)),
               Expanded(
-                  flex: 2, child: Container(height: 40, color: Colors.green)),
+                flex: 1,
+                child: Container(height: 40, color: Colors.red),
+              ),
               Expanded(
-                  flex: 1, child: Container(height: 40, color: Colors.blue)),
+                flex: 2,
+                child: Container(height: 40, color: Colors.green),
+              ),
+              Expanded(
+                flex: 1,
+                child: Container(height: 40, color: Colors.blue),
+              ),
             ],
           ),
         ),
@@ -379,10 +390,7 @@ class RowColumnExample extends StatelessWidget {
                 children: [
                   const Text(
                     'Budi Santoso',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   Text(
                     'budi@email.com',
@@ -430,10 +438,7 @@ class RowColumnExample extends StatelessWidget {
         children: [
           Icon(icon, size: 14, color: Colors.teal),
           const SizedBox(width: 4),
-          Text(
-            label,
-            style: const TextStyle(fontSize: 12, color: Colors.teal),
-          ),
+          Text(label, style: const TextStyle(fontSize: 12, color: Colors.teal)),
         ],
       ),
     );

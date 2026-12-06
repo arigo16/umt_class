@@ -41,7 +41,9 @@ class ResponsiveLayoutExamplePage extends StatelessWidget {
             color: Colors.purple,
             onTap: () => Navigator.push(
               context,
-              MaterialPageRoute(builder: (_) => const ResponsiveBreakpointsPage()),
+              MaterialPageRoute(
+                builder: (_) => const ResponsiveBreakpointsPage(),
+              ),
             ),
           ),
           const SizedBox(height: 12),
@@ -155,70 +157,60 @@ class MediaQueryInfoPage extends StatelessWidget {
           const SizedBox(height: 16),
 
           // Size
-          _buildInfoCard(
-            'Size',
-            Icons.crop_square,
-            Colors.blue,
-            [
-              _buildInfoRow('Width', '${size.width.toStringAsFixed(1)} px'),
-              _buildInfoRow('Height', '${size.height.toStringAsFixed(1)} px'),
-            ],
-          ),
+          _buildInfoCard('Size', Icons.crop_square, Colors.blue, [
+            _buildInfoRow('Width', '${size.width.toStringAsFixed(1)} px'),
+            _buildInfoRow('Height', '${size.height.toStringAsFixed(1)} px'),
+          ]),
 
           const SizedBox(height: 12),
 
           // Device Pixel Ratio
-          _buildInfoCard(
-            'Device Info',
-            Icons.phone_android,
-            Colors.purple,
-            [
-              _buildInfoRow('Pixel Ratio', mediaQuery.devicePixelRatio.toStringAsFixed(2)),
-              _buildInfoRow('Text Scale', mediaQuery.textScaler.scale(1.0).toStringAsFixed(2)),
-              _buildInfoRow('Platform Brightness', mediaQuery.platformBrightness.name),
-            ],
-          ),
+          _buildInfoCard('Device Info', Icons.phone_android, Colors.purple, [
+            _buildInfoRow(
+              'Pixel Ratio',
+              mediaQuery.devicePixelRatio.toStringAsFixed(2),
+            ),
+            _buildInfoRow(
+              'Text Scale',
+              mediaQuery.textScaler.scale(1.0).toStringAsFixed(2),
+            ),
+            _buildInfoRow(
+              'Platform Brightness',
+              mediaQuery.platformBrightness.name,
+            ),
+          ]),
 
           const SizedBox(height: 12),
 
           // Orientation
-          _buildInfoCard(
-            'Orientation',
-            Icons.screen_rotation,
-            Colors.orange,
-            [
-              _buildInfoRow('Current', mediaQuery.orientation.name),
-              _buildInfoRow('Is Portrait', (mediaQuery.orientation == Orientation.portrait).toString()),
-            ],
-          ),
+          _buildInfoCard('Orientation', Icons.screen_rotation, Colors.orange, [
+            _buildInfoRow('Current', mediaQuery.orientation.name),
+            _buildInfoRow(
+              'Is Portrait',
+              (mediaQuery.orientation == Orientation.portrait).toString(),
+            ),
+          ]),
 
           const SizedBox(height: 12),
 
           // Padding (Safe Area)
-          _buildInfoCard(
-            'Padding (Safe Area)',
-            Icons.padding,
-            Colors.green,
-            [
-              _buildInfoRow('Top', '${padding.top.toStringAsFixed(1)} px'),
-              _buildInfoRow('Bottom', '${padding.bottom.toStringAsFixed(1)} px'),
-              _buildInfoRow('Left', '${padding.left.toStringAsFixed(1)} px'),
-              _buildInfoRow('Right', '${padding.right.toStringAsFixed(1)} px'),
-            ],
-          ),
+          _buildInfoCard('Padding (Safe Area)', Icons.padding, Colors.green, [
+            _buildInfoRow('Top', '${padding.top.toStringAsFixed(1)} px'),
+            _buildInfoRow('Bottom', '${padding.bottom.toStringAsFixed(1)} px'),
+            _buildInfoRow('Left', '${padding.left.toStringAsFixed(1)} px'),
+            _buildInfoRow('Right', '${padding.right.toStringAsFixed(1)} px'),
+          ]),
 
           const SizedBox(height: 12),
 
           // ViewInsets (Keyboard, etc)
-          _buildInfoCard(
-            'View Insets',
-            Icons.keyboard,
-            Colors.red,
-            [
-              _buildInfoRow('Bottom (Keyboard)', '${viewInsets.bottom.toStringAsFixed(1)} px'),
-              _buildInfoRow('Top', '${viewInsets.top.toStringAsFixed(1)} px'),
-            ],
-          ),
+          _buildInfoCard('View Insets', Icons.keyboard, Colors.red, [
+            _buildInfoRow(
+              'Bottom (Keyboard)',
+              '${viewInsets.bottom.toStringAsFixed(1)} px',
+            ),
+            _buildInfoRow('Top', '${viewInsets.top.toStringAsFixed(1)} px'),
+          ]),
 
           const SizedBox(height: 16),
 
@@ -253,7 +245,12 @@ class MediaQueryInfoPage extends StatelessWidget {
     );
   }
 
-  Widget _buildInfoCard(String title, IconData icon, Color color, List<Widget> children) {
+  Widget _buildInfoCard(
+    String title,
+    IconData icon,
+    Color color,
+    List<Widget> children,
+  ) {
     return Card(
       elevation: 2,
       child: Padding(
@@ -267,7 +264,10 @@ class MediaQueryInfoPage extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text(
                   title,
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
                 ),
               ],
             ),
@@ -361,26 +361,43 @@ class ResponsiveBreakpointsPage extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
-                _buildBreakpointChip('Mobile', '< 600px', Colors.blue, width < mobileBreakpoint),
+                _buildBreakpointChip(
+                  'Mobile',
+                  '< 600px',
+                  Colors.blue,
+                  width < mobileBreakpoint,
+                ),
                 const SizedBox(width: 8),
-                _buildBreakpointChip('Tablet', '600-900px', Colors.purple,
-                    width >= mobileBreakpoint && width < tabletBreakpoint),
+                _buildBreakpointChip(
+                  'Tablet',
+                  '600-900px',
+                  Colors.purple,
+                  width >= mobileBreakpoint && width < tabletBreakpoint,
+                ),
                 const SizedBox(width: 8),
-                _buildBreakpointChip('Desktop', '> 900px', Colors.green, width >= tabletBreakpoint),
+                _buildBreakpointChip(
+                  'Desktop',
+                  '> 900px',
+                  Colors.green,
+                  width >= tabletBreakpoint,
+                ),
               ],
             ),
           ),
 
           // Content yang berbeda berdasarkan breakpoint
-          Expanded(
-            child: _buildResponsiveContent(context, width),
-          ),
+          Expanded(child: _buildResponsiveContent(context, width)),
         ],
       ),
     );
   }
 
-  Widget _buildBreakpointChip(String label, String range, Color color, bool isActive) {
+  Widget _buildBreakpointChip(
+    String label,
+    String range,
+    Color color,
+    bool isActive,
+  ) {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 8),
@@ -486,11 +503,7 @@ class ResponsiveBreakpointsPage extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.widgets,
-              color: colors[index % colors.length],
-              size: 32,
-            ),
+            Icon(Icons.widgets, color: colors[index % colors.length], size: 32),
             const SizedBox(height: 8),
             Text(
               'Card ${index + 1}',
@@ -670,7 +683,9 @@ class OrientationBuilderPage extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(
-                      isPortrait ? Icons.stay_current_portrait : Icons.stay_current_landscape,
+                      isPortrait
+                          ? Icons.stay_current_portrait
+                          : Icons.stay_current_landscape,
                       color: Colors.white,
                     ),
                     const SizedBox(width: 8),
@@ -696,7 +711,8 @@ class OrientationBuilderPage extends StatelessWidget {
                   children: List.generate(
                     8,
                     (index) => Card(
-                      color: Colors.primaries[index % Colors.primaries.length][100],
+                      color: Colors
+                          .primaries[index % Colors.primaries.length][100],
                       child: Center(
                         child: Text(
                           '${index + 1}',
@@ -782,19 +798,23 @@ class ResponsiveGridPage extends StatelessWidget {
                   ),
                   itemBuilder: (context, index) {
                     return Card(
-                      color: Colors.primaries[index % Colors.primaries.length][100],
+                      color: Colors
+                          .primaries[index % Colors.primaries.length][100],
                       child: Center(
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(
                               Icons.widgets,
-                              color: Colors.primaries[index % Colors.primaries.length],
+                              color: Colors
+                                  .primaries[index % Colors.primaries.length],
                             ),
                             const SizedBox(height: 4),
                             Text(
                               '${index + 1}',
-                              style: const TextStyle(fontWeight: FontWeight.bold),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ],
                         ),
